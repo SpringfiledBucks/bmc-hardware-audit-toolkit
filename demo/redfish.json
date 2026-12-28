@@ -1,0 +1,161 @@
+{
+  "/redfish/v1/": {
+    "Systems": {
+      "@odata.id": "/redfish/v1/Systems"
+    },
+    "Chassis": {
+      "@odata.id": "/redfish/v1/Chassis"
+    }
+  },
+  "/redfish/v1/Systems": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Systems/1"
+      }
+    ],
+    "Members@odata.nextLink": "/redfish/v1/Systems?page=2"
+  },
+  "/redfish/v1/Systems?page=2": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Systems/2"
+      }
+    ]
+  },
+  "/redfish/v1/Systems/1": {
+    "Model": "Demo Server",
+    "SerialNumber": "DEMO-SN-001",
+    "Manufacturer": "Demo Vendor",
+    "Status": {
+      "Health": "OK"
+    },
+    "Storage": {
+      "@odata.id": "/redfish/v1/Systems/1/Storage"
+    },
+    "LogServices": {
+      "@odata.id": "/redfish/v1/Systems/1/LogServices"
+    }
+  },
+  "/redfish/v1/Systems/2": {
+    "Model": "Demo Server B",
+    "SerialNumber": null,
+    "Status": {
+      "Health": "Warning"
+    }
+  },
+  "/redfish/v1/Systems/1/Storage": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Systems/1/Storage/1"
+      }
+    ]
+  },
+  "/redfish/v1/Systems/1/Storage/1": {
+    "Drives": [
+      {
+        "@odata.id": "/redfish/v1/Chassis/1/Drives/1"
+      }
+    ]
+  },
+  "/redfish/v1/Chassis/1/Drives/1": {
+    "SerialNumber": "DEMO-DISK-001",
+    "CapacityBytes": 1000000000000,
+    "Status": {
+      "Health": "OK"
+    }
+  },
+  "/redfish/v1/Systems/1/LogServices": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Systems/1/LogServices/1"
+      }
+    ]
+  },
+  "/redfish/v1/Systems/1/LogServices/1": {
+    "Entries": {
+      "@odata.id": "/redfish/v1/Systems/1/LogServices/1/Entries"
+    }
+  },
+  "/redfish/v1/Systems/1/LogServices/1/Entries": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Systems/1/LogServices/1/Entries/1"
+      }
+    ]
+  },
+  "/redfish/v1/Systems/1/LogServices/1/Entries/1": {
+    "Severity": "Warning",
+    "Message": "Synthetic warning"
+  },
+  "/redfish/v1/Chassis": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Chassis/1"
+      }
+    ]
+  },
+  "/redfish/v1/Chassis/1": {
+    "Sensors": {
+      "@odata.id": "/redfish/v1/Chassis/1/Sensors"
+    },
+    "ThermalSubsystem": {
+      "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem"
+    },
+    "PowerSubsystem": {
+      "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem"
+    }
+  },
+  "/redfish/v1/Chassis/1/Sensors": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Chassis/1/Sensors/1"
+      }
+    ]
+  },
+  "/redfish/v1/Chassis/1/Sensors/1": {
+    "Name": "Demo Temperature",
+    "Reading": 31,
+    "ReadingUnits": "Cel",
+    "Status": {
+      "Health": "OK"
+    }
+  },
+  "/redfish/v1/Chassis/1/ThermalSubsystem": {
+    "Fans": {
+      "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans"
+    }
+  },
+  "/redfish/v1/Chassis/1/ThermalSubsystem/Fans": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/1"
+      }
+    ]
+  },
+  "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/1": {
+    "Name": "Demo Fan",
+    "Reading": 4200,
+    "Status": {
+      "Health": "OK"
+    }
+  },
+  "/redfish/v1/Chassis/1/PowerSubsystem": {
+    "PowerSupplies": {
+      "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies"
+    }
+  },
+  "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies": {
+    "Members": [
+      {
+        "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/1"
+      }
+    ]
+  },
+  "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/1": {
+    "Name": "Demo PSU",
+    "PowerCapacityWatts": 750,
+    "Status": {
+      "Health": "OK"
+    }
+  }
+}

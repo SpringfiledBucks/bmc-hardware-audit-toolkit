@@ -1,0 +1,36 @@
+{
+  "verified_at": "2026-12-28T08:15:26.051107+00:00",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pytest": {
+    "exit_code": 0,
+    "output": "......................................................................   [100%]\n70 passed in 1.31s"
+  },
+  "fixture": {
+    "command": "python bmc_audit.py --fixture demo/redfish.json --output output-example",
+    "observations": 25
+  },
+  "installation": {
+    "method": "pip install --no-deps . in a dedicated virtual environment",
+    "wheel_built": true,
+    "installed_module_run_outside_repository": true
+  },
+  "live_device": "NOT VERIFIED",
+  "custom_batch": {
+    "command": "python bmc_audit.py --inventory demo/targets.csv --config demo/custom.json --workers 3 --output output/batch",
+    "targets": 3,
+    "status_counts": {
+      "PARTIAL": 1,
+      "FAILED": 1,
+      "OK": 1
+    },
+    "devices_with_alerts": 1,
+    "states": {
+      "observed": 12,
+      "anomaly": 1,
+      "unknown": 2,
+      "unsupported": 0,
+      "failed": 2
+    }
+  }
+}

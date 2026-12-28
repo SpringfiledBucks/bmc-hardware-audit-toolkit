@@ -1,0 +1,71 @@
+{
+  "version": "1",
+  "checks": {
+    "system": [
+      "serial_number",
+      "model",
+      "maker"
+    ],
+    "sensor": [
+      "name",
+      "reading",
+      "units"
+    ]
+  },
+  "fields": {
+    "system": {
+      "maker": "Manufacturer"
+    }
+  },
+  "rules": [
+    {
+      "component": "sensor",
+      "field": "reading",
+      "max": 30,
+      "unit": "Cel",
+      "name": "Demo Temperature",
+      "reason": "温度超过 {max} °C"
+    }
+  ],
+  "report": {
+    "title": "硬件巡检异常清单",
+    "note": "按设备分组，显示温度超限和采集失败的组件。",
+    "columns": {
+      "asset_id": "资产",
+      "component": "组件",
+      "field": "字段",
+      "state": "结论",
+      "value": "实测",
+      "reason": "原因"
+    },
+    "filter": {
+      "state": [
+        "anomaly",
+        "failed"
+      ]
+    },
+    "group_by": "asset_id",
+    "sort_by": [
+      "component",
+      "field"
+    ],
+    "accent": "#215989",
+    "labels": {
+      "state": {
+        "anomaly": "告警",
+        "failed": "采集失败"
+      },
+      "component": {
+        "system": "系统",
+        "sensor": "传感器"
+      },
+      "field": {
+        "reading": "读数",
+        "collection": "采集"
+      },
+      "reason": {
+        "http_error": "接口请求失败"
+      }
+    }
+  }
+}

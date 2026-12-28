@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "observations": [
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "serial_number",
+      "value": "DEMO-SN-001",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Systems/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "model",
+      "value": "Demo Server",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Systems/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "manufacturer",
+      "value": "Demo Vendor",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Systems/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "health",
+      "value": "OK",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Systems/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "disk",
+      "field": "serial_number",
+      "value": "DEMO-DISK-001",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Drives/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "disk",
+      "field": "capacity_bytes",
+      "value": 1000000000000,
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Drives/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "disk",
+      "field": "health",
+      "value": "OK",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Drives/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "event",
+      "field": "severity",
+      "value": "Warning",
+      "state": "anomaly",
+      "reason": "reported_event",
+      "resource_id": "/redfish/v1/Systems/1/LogServices/1/Entries/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "serial_number",
+      "value": null,
+      "state": "unknown",
+      "reason": "missing_value",
+      "resource_id": "/redfish/v1/Systems/2"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "model",
+      "value": "Demo Server B",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Systems/2"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "manufacturer",
+      "value": null,
+      "state": "unknown",
+      "reason": "missing_value",
+      "resource_id": "/redfish/v1/Systems/2"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "system",
+      "field": "health",
+      "value": "Warning",
+      "state": "anomaly",
+      "reason": "reported_unhealthy",
+      "resource_id": "/redfish/v1/Systems/2"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "storage",
+      "field": "collection",
+      "value": null,
+      "state": "unsupported",
+      "reason": "link_absent",
+      "resource_id": "/redfish/v1/Systems/2"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "log_service",
+      "field": "collection",
+      "value": null,
+      "state": "unsupported",
+      "reason": "link_absent",
+      "resource_id": "/redfish/v1/Systems/2"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "sensor",
+      "field": "name",
+      "value": "Demo Temperature",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Sensors/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "sensor",
+      "field": "reading",
+      "value": 31,
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Sensors/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "sensor",
+      "field": "units",
+      "value": "Cel",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Sensors/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "sensor",
+      "field": "health",
+      "value": "OK",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/Sensors/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "fan",
+      "field": "name",
+      "value": "Demo Fan",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "fan",
+      "field": "reading",
+      "value": 4200,
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "fan",
+      "field": "health",
+      "value": "OK",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "power",
+      "field": "name",
+      "value": "Demo PSU",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "power",
+      "field": "capacity_watts",
+      "value": 750,
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "power",
+      "field": "health",
+      "value": "OK",
+      "state": "observed",
+      "reason": "",
+      "resource_id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/1"
+    },
+    {
+      "asset_id": "demo-server-01",
+      "collected_at": "2026-12-28T07:45:18.208814+00:00",
+      "source": "bmc-hardware-audit-toolkit",
+      "component": "manager",
+      "field": "collection",
+      "value": null,
+      "state": "unsupported",
+      "reason": "link_absent",
+      "resource_id": "/redfish/v1/"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+asset_id,provider,target,timeout,max_requests
+demo-server-01,fixture,redfish.json,8,200
+demo-server-02,fixture,service-error.json,3,10
+demo-server-04,fixture,redfish-04.json,8,100

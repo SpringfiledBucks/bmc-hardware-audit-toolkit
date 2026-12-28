@@ -1,0 +1,9 @@
+{
+  "/redfish/v1/": {"Systems":{"@odata.id":"/redfish/v1/Systems"},"Chassis":{"@odata.id":"/redfish/v1/Chassis"}},
+  "/redfish/v1/Systems": {"Members":[{"@odata.id":"/redfish/v1/Systems/4"}]},
+  "/redfish/v1/Systems/4": {"Model":"Demo Server","SerialNumber":"DEMO-SN-004","Manufacturer":"Demo Vendor B","Status":{"Health":"OK"}},
+  "/redfish/v1/Chassis": {"Members":[{"@odata.id":"/redfish/v1/Chassis/4"}]},
+  "/redfish/v1/Chassis/4": {"Sensors":{"@odata.id":"/redfish/v1/Chassis/4/Sensors"}},
+  "/redfish/v1/Chassis/4/Sensors": {"Members":[{"@odata.id":"/redfish/v1/Chassis/4/Sensors/1"}]},
+  "/redfish/v1/Chassis/4/Sensors/1": {"Name":"Demo Temperature","Reading":30,"ReadingUnits":"Cel","Status":{"Health":"OK"}}
+}
