@@ -1,40 +1,44 @@
 # BMC 硬件批量巡检
 
-按设备清单通过 Redfish 或 IPMI 批量读取硬件信息和传感器读数。报告按设备列出温度超限、硬件异常和采集失败，方便定位到具体组件。
+[English](README.en.md)
 
-## 运行示例
+面向服务器带外管理接口的只读硬件巡检工具。支持 Redfish HTTPS、IPMI 和本地 fixture，以统一的观测结构记录设备、传感器及组件状态，区分异常、未知与采集失败。
 
-在项目根目录用 Python 3.10 或更高版本巡检 3 台模拟设备。示例使用 Python 标准库。
+## 快速开始
 
-```powershell
-python bmc_audit.py --inventory demo/targets.csv `
-  --config demo/custom.json --workers 3 --output output/batch
+Python 3.10+，核心代码仅依赖标准库。示例使用 fixture，不访问真实设备。
+
+```bash
+python bmc_audit.py --inventory demo/targets.csv --config demo/custom.json --workers 3 --output output/batch
 ```
 
-打开 `output/batch/report.html` 查看异常，或用 `report.csv` 筛选记录。`devices.csv` 每台设备一行，`observations.json` 保存各项读数和状态。
+打开 `output/batch/report.html`，同时可检查 `devices.csv`、`report.csv` 与 `observations.json`。
 
-## 自定义批量巡检
+## 处理流程
 
-复制[设备清单](demo/targets.csv)和[巡检配置](demo/custom.json)，把 `--inventory` 和 `--config` 指向副本。
+```text
+CSV targets ──► Redfish / IPMI / fixture ──► observations ──► profile ──► reports
+```
 
-| 要改什么 | 配置方法 |
-| --- | --- |
-| 设备与并发 | CSV 每台一行，填写唯一编号 `asset_id`、采集方式 `provider` 和目标 `target`。用 `timeout` 设置超时秒数，用 `--workers` 设置同时巡检的台数。 |
-| 巡检项 | 在 `checks` 中选组件和字段。Redfish 可查系统、传感器、风扇、电源、磁盘和事件。IPMI 可查 FRU、传感器和事件数。 |
-| 自定义字段 | 在 `fields` 中将字段名映射到设备属性。示例用 `fields.system.maker` 读取 Redfish 的 `Manufacturer`。 |
-| 告警 | 在 `rules` 中按传感器名称 `name` 和单位 `unit` 设上下限。将温度规则的 `max` 从 `30` 改为 `35`，超过 35 °C 时告警。 |
-| 报告 | 在 `report` 中改标题、列名和筛选条件。将 `group_by` 从 `asset_id` 改为 `component` 可按组件分组。 |
+- [`bmc_audit_core/audit.py`](bmc_audit_core/audit.py) 负责 Redfish、IPMI 与 fixture 采集。实际请求限定明确目标和读取范围；Redfish 限定 HTTPS 同源资源、请求数及超时，不执行电源或固件变更。
+- [`bmc_audit_core/batch.py`](bmc_audit_core/batch.py) 校验设备清单，限制线程池并发，隔离单设备错误，按可用观测与失败类型汇总设备状态。
+- [`bmc_audit_core/profile.py`](bmc_audit_core/profile.py) 校验组件、字段与规则，依据公开属性和实测值评价阈值。观测状态包括 observed、anomaly、unknown、unsupported、failed；[`report_view.py`](bmc_audit_core/report_view.py) 生成报告视图。
 
-[巡检字段与告警规则](docs/profile.md) · [报告模板](docs/report-template.md)
+## 演示
 
-### 巡检自己的设备
+三台 fixture 设备中，`demo-server-01` 的 31 °C 读数超过 30 °C 上限，`demo-server-02` 含接口采集失败，`demo-server-04` 的 30 °C 处于允许边界。
 
-在清单中将 `provider` 从 `fixture` 改为 `redfish` 或 `ipmi`。Redfish 的 `target` 填 HTTPS 地址，IPMI 填主机名或 IPv4 地址，并在本机安装 `ipmitool`。
+![示例报告](docs/screenshots/custom-report.png)
 
-通过环境变量 `BMC_USER` 和 `BMC_PASSWORD` 提供本批设备共用的账号和密码，在运行命令中加上 `--allow-live`。
+## 测试与文档
 
-## 示例报告
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
 
-demo-server-01 测得 31 °C，超过 30 °C 上限。demo-server-02 的系统和传感器接口请求失败。demo-server-04 测得 30 °C，刚好达到上限，未触发告警。
+[验收记录](docs/verification.json)记载 70 项测试通过。验收包括 fixture、批处理边界、告警与输出，以及 wheel 安装后运行。真实设备访问未验证。
 
-![硬件巡检异常清单，按设备显示温度告警和两项接口请求失败](docs/screenshots/custom-report.png)
+- [使用手册](docs/usage.md)
+- [巡检字段与告警规则](docs/profile.md)
+- [报告模板](docs/report-template.md)
